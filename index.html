@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #eef2ff;
+    }
+    .calculator {
+      width: min(320px, 90vw);
+      padding: 20px;
+      border-radius: 18px;
+      background: #172033;
+      box-shadow: 0 16px 40px rgba(23, 32, 51, 0.25);
+    }
+    #display {
+      width: 100%;
+      height: 72px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #172033;
+      font-size: 2rem;
+      text-align: right;
+      outline: none;
+    }
+    .calculator__keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 58px;
+      border: 0;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      background: #334155;
+      color: white;
+    }
+    button:hover { background: #475569; }
+    .operator { background: #2563eb; }
+    .equals { background: #16a34a; }
+    .clear {
+      grid-column: span 2;
+      background: #dc2626;
+    }
+    .zero { grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <main class="calculator" aria-label="Simple calculator">
+    <input id="display" type="text" value="0" readonly aria-label="Calculator display">
+    <div class="calculator__keys">
+      <button class="clear" type="button">C</button>
+      <button class="operator" type="button" data-value="/">÷</button>
+      <button class="operator" type="button" data-value="*">×</button>
+
+      <button class="number" type="button" data-value="7">7</button>
+      <button class="number" type="button" data-value="8">8</button>
+      <button class="number" type="button" data-value="9">9</button>
+      <button class="operator" type="button" data-value="-">−</button>
+
+      <button class="number" type="button" data-value="4">4</button>
+      <button class="number" type="button" data-value="5">5</button>
+      <button class="number" type="button" data-value="6">6</button>
+      <button class="operator" type="button" data-value="+">+</button>
+
+      <button class="number" type="button" data-value="1">1</button>
+      <button class="number" type="button" data-value="2">2</button>
+      <button class="number" type="button" data-value="3">3</button>
+      <button class="equals" type="button">=</button>
+
+      <button class="number zero" type="button" data-value="0">0</button>
+      <button class="decimal" type="button">.</button>
+    </div>
+  </main>
+  <script src="javascript.js"></script>
+</body>
+</html>
